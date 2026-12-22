@@ -1,0 +1,32 @@
+@media screen{
+body{overflow-x:clip;background:radial-gradient(ellipse at 85% 10%,#ffe2cb88,transparent 40%),#faf6ed;background-attachment:fixed}
+header strong,nav a,footer a{display:inline-block;transition:transform .25s}
+nav a:hover,footer a:hover{transform:perspective(400px) rotateY(-14deg) translateZ(20px)}
+h1,h2,header strong{text-shadow:0 1px #e4dacb,0 2px #d5c8ae,0 3px #bcae96,0 8px 13px #553d271c}
+h1 span,h2 span{color:#bd421c;text-shadow:0 1px #f5ae86,0 2px #ef9970,0 3px #dc784e,0 4px #a74724,0 10px 16px #9f421530}
+#home>div{transform:perspective(1300px) rotateY(4deg);transform-origin:left}
+.btn,header .btn,#contact .btn{box-shadow:0 4px 0 #a98b70,0 10px 18px #3528191c;transition:transform .2s}
+.btn:active{transform:translateY(3px)}
+#contact{box-shadow:0 10px #122d25,0 26px 44px #253b3238;transform:perspective(1800px) rotateX(2deg)}
+#contact h2{text-shadow:0 3px #857e6b}
+.grid,#certifications ul{gap:30px}
+article,#projects article,#certifications li{transform-style:preserve-3d;transform:perspective(1100px) rotateX(var(--rx,2deg)) rotateY(var(--ry,-2deg));transition:transform .32s ease-out,box-shadow .32s;box-shadow:0 2px #d4c7b6,0 5px #c3b8a7,0 8px #ac9f8b,0 18px 26px #382b1c1c}
+article:nth-child(even),#certifications li:nth-child(even){--ry:2deg}
+#projects article:hover,article:hover,#certifications li:hover{transform:perspective(1100px) translateY(-5px) rotateX(var(--rx,3deg)) rotateY(var(--ry,-3deg));box-shadow:0 7px #bbae98,0 22px 30px #382b1c29}
+article>h3,article>small,article>svg,article>.profiles{transform:translateZ(12px)}
+#projects article>svg,#certifications svg{display:none}
+#certifications li{padding:15px;gap:10px}
+.sculpture{display:block;position:relative;width:100px;height:100px;flex:none;perspective:440px;pointer-events:none;margin:0 0 16px}
+.sculpture:before{content:"";position:absolute;inset:82% 9% 0;background:radial-gradient(ellipse,#301a1245,transparent 69%);filter:blur(2px)}
+.model,.brick,.face{position:absolute;display:block;transform-style:preserve-3d}
+.model{left:50%;top:47%;animation:floatModel 7s ease-in-out infinite alternate;animation-delay:var(--delay)}
+.brick{left:0;top:0}
+.face{background:var(--paint);border:0.5px solid #ffffff24;backface-visibility:hidden;border-radius:1px}
+@keyframes floatModel{0%{transform:translateY(2px) rotateX(-17deg) rotateY(-32deg)}50%{transform:translateY(-5px) rotateX(-11deg) rotateY(5deg)}100%{transform:translateY(1px) rotateX(-20deg) rotateY(33deg)}}
+#certifications .sculpture{width:74px;height:90px;margin:0}
+#contact .sculpture{float:right;transform:scale(1.7);margin:48px 45px}
+#contact .buttons{clear:both}
+@media(max-width:760px){#contact .sculpture{float:none;transform:none;margin:0 0 16px}#home>div{transform:none}#projects h3{font-size:25px}article{min-width:0;overflow-wrap:anywhere}.grid{gap:26px}}
+@media(prefers-reduced-motion:reduce){.model{animation:none;transform:rotateX(-15deg) rotateY(-25deg)}article,#certifications li,#contact,#home>div{transform:none!important;transition:none!important}}
+}
+@media print{.sculpture{display:none}}
